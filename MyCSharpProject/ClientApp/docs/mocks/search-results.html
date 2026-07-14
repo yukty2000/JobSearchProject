@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Search Results Mock</title>
+  <style>
+    :root {
+      --ink: #1f2430;
+      --paper: #f7f9fb;
+      --brand: #0a4c8b;
+      --brand-soft: #2877c1;
+      --accent: #ef9f3c;
+      --card: #ffffff;
+      --line: #d8e0eb;
+      --muted: #5f6f87;
+      --score: #0c8d58;
+      --shadow: 0 10px 28px rgba(18, 36, 60, 0.12);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(40, 119, 193, 0.18), transparent 35%),
+        radial-gradient(circle at 10% 80%, rgba(239, 159, 60, 0.14), transparent 38%),
+        var(--paper);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .nav {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--brand));
+      box-shadow: 0 0 0 5px rgba(10, 76, 139, 0.15);
+    }
+
+    .search {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      width: 100%;
+      max-width: 650px;
+    }
+
+    .input, .select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .go {
+      border: 0;
+      border-radius: 12px;
+      padding: 0 18px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-soft));
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .layout {
+      margin-top: 16px;
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 290px 1fr;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(10, 76, 139, 0.2);
+      background: rgba(10, 76, 139, 0.08);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .result-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .job {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      background: #fff;
+      display: grid;
+      gap: 8px;
+      animation: rise 320ms ease both;
+    }
+
+    .job-top {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .job h3 { margin: 0; }
+
+    .score {
+      color: var(--score);
+      font-weight: 700;
+      font-size: 12px;
+      border: 1px solid rgba(12, 141, 88, 0.3);
+      background: rgba(12, 141, 88, 0.1);
+      border-radius: 999px;
+      padding: 4px 8px;
+      white-space: nowrap;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .skills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .skill {
+      font-size: 12px;
+      border-radius: 999px;
+      padding: 5px 9px;
+      background: rgba(40, 119, 193, 0.1);
+      color: var(--brand-soft);
+      border: 1px solid rgba(40, 119, 193, 0.2);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <div class="top">
+        <div class="title">
+          <span class="dot"></span>
+          <strong>HireLane Search</strong>
+        </div>
+      </div>
+      <div class="search">
+        <input class="input" value=".net" placeholder="Search title, skill, company, location" />
+        <button class="go">Go</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="card">
+        <h2>Filters</h2>
+
+        <div class="field">
+          <label>Salary Min</label>
+          <input class="input" type="number" value="120000" />
+        </div>
+
+        <div class="field">
+          <label>Salary Max</label>
+          <input class="input" type="number" value="200000" />
+        </div>
+
+        <div class="field">
+          <label>Location</label>
+          <select class="select">
+            <option>Bangalore</option>
+            <option>Hyderabad</option>
+            <option>Mumbai</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Min Experience (Years)</label>
+          <input class="input" type="number" value="3" />
+        </div>
+
+        <div class="filter-tags">
+          <span class="tag">Salary: 120k - 200k</span>
+          <span class="tag">Location: Bangalore</span>
+          <span class="tag">Experience: 3+</span>
+        </div>
+      </aside>
+
+      <section class="card">
+        <div class="result-head">
+          <span>Results for ".net"</span>
+          <strong>2 matching jobs</strong>
+        </div>
+
+        <div class="list">
+          <article class="job">
+            <div class="job-top">
+              <h3>Senior .NET Backend Engineer</h3>
+              <span class="score">Score 15</span>
+            </div>
+            <div class="meta">
+              <span>Bangalore</span>
+              <span>5+ years</span>
+              <span>$140k - $180k</span>
+            </div>
+            <p>Build and maintain scalable APIs with ASP.NET Core and SQL Server.</p>
+            <div class="skills">
+              <span class="skill">C#</span>
+              <span class="skill">.NET</span>
+              <span class="skill">ASP.NET Core</span>
+              <span class="skill">Azure</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <h3>Junior Software Engineer</h3>
+              <span class="score">Score 2</span>
+            </div>
+            <div class="meta">
+              <span>Pune</span>
+              <span>1+ years</span>
+              <span>$60k - $85k</span>
+            </div>
+            <p>Contribute to product features and fix bugs across backend services.</p>
+            <div class="skills">
+              <span class="skill">C#</span>
+              <span class="skill">.NET</span>
+              <span class="skill">Git</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
